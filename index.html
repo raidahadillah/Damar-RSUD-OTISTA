@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+    .dashboard {
+      display: none;
+      width: 100%;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-box" id="loginBox">
+  <h2>Login Dashboard DAMAR</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p class="error" id="error"></p>
+</div>
+
+<div class="dashboard" id="dashboard">
+    <iframe width="100%" height="100%" src="https://lookerstudio.google.com/embed/reporting/3bbcdcb2-e071-4d3b-a8b6-461fd8a0f7eb/page/p_el6ct4f71d" frameborder="0" style="border:0" allowfullscreen></iframe>
+</div>
+
+<script>
+  function login() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    // USERNAME & PASSWORD SEDERHANA
+    if (user === "admin" && pass === "damar123") {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+    } else {
+      document.getElementById("error").innerText = "Username atau password salah!";
+    }
+  }
+</script>
+
+</body>
+</html>
+
